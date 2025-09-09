@@ -1,0 +1,354 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sakthi Home Appliance Care – Service Booking</title>
+  <meta name="description" content="Book doorstep repair & maintenance for fridge, washing machine, AC, TV and more. Fast, reliable service in your area."/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f172a;         /* slate-900 */
+      --card:#111827;       /* gray-900 */
+      --muted:#94a3b8;      /* slate-400 */
+      --text:#e5e7eb;       /* gray-200 */
+      --accent:#22c55e;     /* green-500 */
+      --accent-600:#16a34a;
+      --danger:#ef4444;     /* red-500 */
+      --ring: rgba(34,197,94,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial}
+    body{background:linear-gradient(180deg,#0b1023 0%,#0f172a 60%,#111827 100%);color:var(--text);}
+    a{color:inherit}
+    .container{max-width:1100px;margin-inline:auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:radial-gradient(100% 100% at 50% 0%,#22c55e 0%,#15803d 100%);box-shadow:0 10px 30px rgba(34,197,94,.35)}
+    .brand h1{margin:0;font-size:1.3rem;letter-spacing:.2px}
+    nav{display:flex;gap:14px;flex-wrap:wrap}
+    nav a{padding:8px 12px;border-radius:12px;color:var(--text);text-decoration:none;opacity:.9}
+    nav a:hover{background:#0b1224}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;margin-top:8px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;}}
+.card{background:linear-gradient(180deg,#0f172a, #0c132a);border:1px solid #1f2937;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.p-24{padding:24px}
+.p-16{padding:16px}
+.muted{color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);color:#bbf7d0;font-weight:600;font-size:.8rem}
+.grid{display:grid;gap:16px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.grid-3{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}}
+
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #243244;background:#0b1224;color:var(--text);border-radius:12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--ring)}
+label{font-weight:600;font-size:.95rem;margin-bottom:6px;display:inline-block}
+.row{display:grid;gap:16px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 16px;border-radius:14px;border:1px solid #23402e;background:linear-gradient(180deg,#22c55e,#16a34a);color:white;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(.95)}
+.btn.secondary{background:#0b1224;border:1px solid #253045}
+
+.services{margin-top:22px}
+.service{padding:16px;border-radius:14px;border:1px solid #1f2937;background:linear-gradient(180deg,#0f172a,#0b1224)}
+.service h4{margin:0 0 6px 0}
+
+.footer{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+
+.toast{position:fixed;inset-inline:0;top:18px;display:flex;justify-content:center;pointer-events:none;z-index:50}
+.toast .inner{pointer-events:auto;display:flex;gap:10px;align-items:center;background:#052e16;border:1px solid #14532d;color:#dcfce7;padding:12px 16px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+
+table{width:100%;border-collapse:collapse}
+th, td{border-bottom:1px solid #22314a;padding:10px;text-align:left}
+th{font-size:.9rem;color:#a1a1aa}
+
+.hidden{display:none}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">🔧</div>
+        <div>
+          <h1>Sakthi Home Appliance Care</h1>
+          <div class="muted" style="font-size:.9rem">Doorstep Repair • Same‑Day Service • Trusted Technicians</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#book">Book Service</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a href="#admin" id="adminLink">Admin</a>
+      </nav>
+    </header><section class="hero">
+  <div class="card p-24">
+    <span class="badge">✅ Instant Booking • 9am–8pm</span>
+    <h2 style="margin:12px 0 6px 0;font-size:1.8rem">Book Your Appliance Service</h2>
+    <p class="muted">Fridge, Washing Machine, AC, TV, Microwave, Water Purifier & more. Quick response and fair pricing.</p>
+    <form id="bookingForm" class="grid grid-2" style="margin-top:14px">
+      <div class="row">
+        <label for="name">Customer Name</label>
+        <input id="name" name="name" placeholder="Your full name" required />
+      </div>
+      <div class="row">
+        <label for="phone">Phone Number</label>
+        <input id="phone" name="phone" type="tel" placeholder="10‑digit mobile" pattern="[0-9]{10}" required />
+      </div>
+      <div class="row">
+        <label for="address">Address</label>
+        <input id="address" name="address" placeholder="House no, street, area" required />
+      </div>
+      <div class="row">
+        <label for="pincode">Pincode</label>
+        <input id="pincode" name="pincode" placeholder="e.g., 641001" pattern="[0-9]{6}" required />
+      </div>
+      <div class="row">
+        <label for="appliance">Appliance</label>
+        <select id="appliance" name="appliance" required>
+          <option value="" disabled selected>Select appliance</option>
+          <option>Refrigerator</option>
+          <option>Washing Machine (Top/Front)</option>
+          <option>Air Conditioner (AC)</option>
+          <option>LED/LCD TV</option>
+          <option>Microwave Oven</option>
+          <option>Water Purifier (RO/UV)</option>
+          <option>Geyser</option>
+          <option>Dishwasher</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="brand">Brand (optional)</label>
+        <input id="brand" name="brand" placeholder="Samsung, LG, Whirlpool, etc" />
+      </div>
+      <div class="row">
+        <label for="issue">Issue Description</label>
+        <textarea id="issue" name="issue" rows="3" placeholder="Tell us what's wrong" required></textarea>
+      </div>
+      <div class="row">
+        <label for="date">Preferred Date</label>
+        <input id="date" name="date" type="date" required />
+      </div>
+      <div class="row">
+        <label for="time">Preferred Time</label>
+        <select id="time" name="time" required>
+          <option value="" disabled selected>Select slot</option>
+          <option>9:00–11:00</option>
+          <option>11:00–13:00</option>
+          <option>14:00–16:00</option>
+          <option>16:00–18:00</option>
+          <option>18:00–20:00</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="urgency">Urgency</label>
+        <select id="urgency" name="urgency">
+          <option>Normal</option>
+          <option>High</option>
+          <option>Emergency</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="payment">Payment Preference</label>
+        <select id="payment" name="payment">
+          <option>Cash</option>
+          <option>UPI</option>
+          <option>Card</option>
+        </select>
+      </div>
+      <div class="row" style="grid-column:1 / -1">
+        <label><input id="whatsappOpt" type="checkbox" checked style="width:auto;margin-right:8px"> Send booking to WhatsApp</label>
+      </div>
+      <div style="grid-column:1 / -1;display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn" type="submit">📩 Confirm Booking</button>
+        <a id="whatsBtn" class="btn secondary" href="#" target="_blank" rel="noopener">💬 Send Details via WhatsApp</a>
+      </div>
+    </form>
+  </div>
+  <div class="card p-16">
+    <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200&auto=format&fit=crop" alt="Technician fixing appliance" style="width:100%;height:280px;object-fit:cover;border-radius:14px"/>
+    <div class="services">
+      <h3 style="margin:0 0 8px 0">Popular Services</h3>
+      <div class="grid grid-3">
+        <div class="service"><h4>Fridge Not Cooling</h4><div class="muted">Gas refill, compressor, thermostat</div></div>
+        <div class="service"><h4>Washer Spin/Drain</h4><div class="muted">Pump, belt, PCB checks</div></div>
+        <div class="service"><h4>AC No Cooling</h4><div class="muted">Service, gas top‑up, leak fix</div></div>
+        <div class="service"><h4>TV Display/No Power</h4><div class="muted">Backlight, board repair</div></div>
+        <div class="service"><h4>Microwave Not Heating</h4><div class="muted">Magnetron, fuse, relay</div></div>
+        <div class="service"><h4>RO Service/Leak</h4><div class="muted">Filter change, pump</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" style="margin-top:30px">
+  <div class="card p-24">
+    <h3 style="margin:0 0 10px 0">Why Choose Us</h3>
+    <ul class="muted">
+      <li>⏱️ Same‑day doorstep service</li>
+      <li>🧰 Trained & verified technicians</li>
+      <li>🧾 Clear quotes before work</li>
+      <li>🛡️ 30–90 days service warranty</li>
+    </ul>
+  </div>
+</section>
+
+<section id="admin" class="hidden" style="margin-top:24px">
+  <div class="card p-24">
+    <h3 style="margin:0 0 10px 0">Admin – Bookings</h3>
+    <div class="muted" style="margin-bottom:8px">This table reads from your browser storage (localStorage). Export or clear as needed.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <button class="btn secondary" id="exportBtn">⬇️ Export JSON</button>
+      <button class="btn secondary" id="clearBtn">🗑️ Clear All</button>
+    </div>
+    <div style="overflow:auto">
+      <table id="table">
+        <thead>
+          <tr>
+            <th>ID</th><th>Date</th><th>Name</th><th>Phone</th><th>Appliance</th><th>Issue</th><th>Slot</th><th>Pincode</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="footer">
+  <div>
+    <div class="muted">Call/WhatsApp</div>
+    <!-- If you want, replace with your own number -->
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+      <a class="btn secondary" href="tel:+916383912789">📞 +91 63839 12789</a>
+      <a class="btn secondary" target="_blank" rel="noopener" href="https://wa.me/916383912789">💬 WhatsApp</a>
+    </div>
+  </div>
+  <div class="muted">© <span id="year"></span> Sakthi Home Appliance Care</div>
+</section>
+
+  </div>  <div class="toast hidden" id="toast"><div class="inner">✅ Booking confirmed. Your ID is <b id="bid"></b>.</div></div>  <script>
+    // --- Helpers
+    const q = s => document.querySelector(s);
+    const adminLink = q('#adminLink');
+    const adminSec = q('#admin');
+    const tableBody = q('#table tbody');
+    const toast = q('#toast');
+    const bidEl = q('#bid');
+    const whatsBtn = q('#whatsBtn');
+    const year = q('#year');
+    year.textContent = new Date().getFullYear();
+
+    // Min = today for date picker
+    const dateInput = q('#date');
+    const today = new Date();
+    dateInput.min = today.toISOString().split('T')[0];
+
+    function uid(){
+      return 'BK' + Math.floor(100000 + Math.random()*900000);
+    }
+    function load(){
+      try{ return JSON.parse(localStorage.getItem('sakthiBookings')||'[]'); }catch(e){ return []; }
+    }
+    function save(list){ localStorage.setItem('sakthiBookings', JSON.stringify(list)); }
+
+    function render(){
+      const list = load();
+      tableBody.innerHTML = list.map(b=>`
+        <tr>
+          <td>${b.id}</td>
+          <td>${b.date} ${b.time}</td>
+          <td>${b.name}</td>
+          <td><a href="tel:+91${b.phone}">+91 ${b.phone}</a></td>
+          <td>${b.appliance}</td>
+          <td style="max-width:320px">${b.issue}</td>
+          <td>${b.urgency}</td>
+          <td>${b.pincode}</td>
+        </tr>
+      `).join('');
+    }
+
+    // Toggle Admin view (no auth; for demo)
+    adminLink.addEventListener('click', e=>{
+      e.preventDefault();
+      adminSec.classList.toggle('hidden');
+      render();
+      adminSec.scrollIntoView({behavior:'smooth'});
+    });
+
+    // Export JSON
+    q('#exportBtn')?.addEventListener('click', ()=>{
+      const blob = new Blob([localStorage.getItem('sakthiBookings')||'[]'], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'bookings.json'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Clear all
+    q('#clearBtn')?.addEventListener('click', ()=>{
+      if(confirm('Delete all bookings saved in this browser?')){ save([]); render(); }
+    });
+
+    // Update WhatsApp link dynamically from form values
+    function buildWhatsAppLink(payload){
+      const number = '916383912789'; // change to your number (with country code)
+      const msg = encodeURIComponent(
+        `New Booking – Sakthi Home Appliance Care\n`+
+        `ID: ${payload.id}\n`+
+        `Name: ${payload.name}\n`+
+        `Phone: +91 ${payload.phone}\n`+
+        `Address: ${payload.address}, ${payload.pincode}\n`+
+        `Appliance: ${payload.appliance} (${payload.brand||'NA'})\n`+
+        `Issue: ${payload.issue}\n`+
+        `Preferred: ${payload.date} ${payload.time}\n`+
+        `Urgency: ${payload.urgency}\n`+
+        `Payment: ${payload.payment}`
+      );
+      return `https://wa.me/${number}?text=${msg}`;
+    }
+
+    // Form submit
+    q('#bookingForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const payload = Object.fromEntries(fd.entries());
+      // Simple sanitization
+      payload.phone = (payload.phone||'').replace(/\D/g,'').slice(-10);
+      payload.pincode = (payload.pincode||'').replace(/\D/g,'').slice(0,6);
+      payload.id = uid();
+      payload.createdAt = new Date().toISOString();
+      const list = load();
+      list.unshift(payload);
+      save(list);
+      render();
+
+      // Toast
+      bidEl.textContent = payload.id;
+      toast.classList.remove('hidden');
+      setTimeout(()=>toast.classList.add('hidden'), 3500);
+
+      // WhatsApp auto-open if opted in
+      if(q('#whatsappOpt').checked){
+        window.open(buildWhatsAppLink(payload), '_blank');
+      }
+
+      // Reset
+      e.target.reset();
+      // Keep date min
+      dateInput.min = today.toISOString().split('T')[0];
+      // Scroll to admin
+      adminSec.classList.remove('hidden');
+      adminSec.scrollIntoView({behavior:'smooth'});
+    });
+
+    // Live WhatsApp link preview
+    document.addEventListener('input', ()=>{
+      const fd = new FormData(q('#bookingForm'));
+      const p = Object.fromEntries(fd.entries());
+      p.id = 'PREVIEW';
+      whatsBtn.href = buildWhatsAppLink(p);
+    });
+  </script></body>
+</html>
